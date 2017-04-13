@@ -39,7 +39,7 @@ An example configuration file can be found in `tagger.cfg`. We cover the paramet
   * Set `ChStatusDataType` to either "LARCV", "LARLITE", or "NONE".  This determines if the larlite or larcv files are used to get the channel status data product and produce a bad channel image. If none is set, all channels are assumed as good. ("NONE" is not recommended.)
   * The output larcv file name is set in `IOManagerOut:OutFileName`
   * The output larlite file name is set in `StorageManagerOut:OutFileName`
-  * [Optional] One can choose to configure the LArCV and LArLite IO managers to only specific data from the files. This can help save time and memory. One lists the input trees for the LArCV IO manager using `IOmanager:ReadOnlyDataName`.  One lists the input trees for LArLite using `StorageManager:ReadOnlyProducers`.  
+  * [Optional] One can choose to configure the LArCV and LArLite IO managers to only specific data from the files. This can help save time and memory. One lists the input trees for the LArCV IO manager using `IOManager:ReadOnlyDataName`.  One lists the input trees for LArLite using `StorageManager:ReadOnlyProducers`.  
   * [Optional] If one sets the above, you also have to tell the IO managers what kind of data each of the trees hold. Set `IOManager:ReadOnlyDataType` for LArCV data; `StorageManager:ReadOnlyDataTypes`for LArLite data.  For LArCV, the IO Manager one specifies the types by through code numbers:
 
         0: `Image2D`
