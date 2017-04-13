@@ -66,7 +66,7 @@ An example configuration file can be found in `tagger.cfg`. We cover the paramet
         "trigger": for trigger 
         "chstatus": for channel status
 
-    The lengths of these lists should match that of `IOmanager:ReadOnlyDataName` and `StorageManager:ReadOnlyProucers`.
+    The lengths of these lists should match that of `IOmanager:ReadOnlyDataName` and `StorageManager:ReadOnlyProducers`.
 
 ## Configuring Outputs
 
