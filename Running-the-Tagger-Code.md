@@ -72,7 +72,7 @@ An example configuration file can be found in `tagger.cfg`. We cover the paramet
 
 One has flags for controlling the output of the Tagger. This control is provided in order to trim the output to only those necessary in order to limit memory usage when running on the various clusters. For a description of these flags see the [configuration file wiki page](https://github.com/LArbys/larlitecv/wiki/Configuring-the-Tagger).
 
-    # Write Settings                                                                                                                                                                                          
+    # Write Settings
     InputWriteConfig: {
       SaveInputTPC: false
       SaveOpflash: false
