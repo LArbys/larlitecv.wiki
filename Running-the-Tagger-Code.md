@@ -37,6 +37,8 @@ An example configuration file can be found in `tagger.cfg`. We cover the paramet
   * Set`LArCVImageProducer`. This is the name of the tree that is holding the Image2D objects for the TPC data. (typically "tpc".)
   * Set `OpflashProducers`, which is a list of the opflashes the tagger will use to look for anode/cathode crossing boundaries. (Typical example is `["simpleFlashBeam","simpleFlashCosmic"]`.)
   * Set `ChStatusDataType` to either "LARCV", "LARLITE", or "NONE".  This determines if the larlite or larcv files are used to get the channel status data product and produce a bad channel image. If none is set, all channels are assumed as good. ("NONE" is not recommended.)
+  * The output larcv file name is set in `IOManagerOut:OutFileName`
+  * The output larlite file name is set in `StorageManagerOut:OutFileName`
   * [Optional] One can choose to configure the LArCV and LArLite IO managers to only specific data from the files. This can help save time and memory. One lists the input trees for the LArCV IO manager using `IOmanager:ReadonlyDataName`.  One lists the input trees for LArLite using `StorageManager:ReadOnlyProducers`.  
   * [Optional] If one sets the above, you also have to tell the IO managers what kind of data each of the trees hold. Set `IOManager:ReadOnlyDataType` for LArCV data; `StorageManager:ReadOnlyDataTypes`for LArLite data.  For LArCV, the IO Manager one specifies the types by through code numbers:
 
@@ -53,5 +55,3 @@ An example configuration file can be found in `tagger.cfg`. We cover the paramet
 
     The lengths of these lists should match that of `IOmanager:ReadOnlyDataName` and `StorageManager:ReadOnlyProucers`.
 
-  * The output larcv file name is set in `IOManagerOut:OutFileName`
-  * The output larlite file name is set in `StorageManagerOut:OutFileName`
