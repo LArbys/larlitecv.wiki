@@ -8,8 +8,23 @@ Running it is simply:
     ./run_tagger tagger.cfg
 
 
+## Example Configuration Files
 
-## Inputs
+You can try the following
+
+* tagger_foranalyzer.cfg: saves the most data. Can rerun from the output of this configuration and retry CROI selection
+* tagger_forgrid.cfg: saves minimal amount for grid running (not addded yet)
+
+## Sample Input
+
+You can find a sample file to try running on here:
+
+     /uboone/data/users/tmw/dl/mcc8/nue_signal/larcv_0000_0099.root
+     /uboone/data/users/tmw/dl/mcc8/nue_signal/larlite_0000_0099.root
+
+This is a sample of 77 intrinsic CCQE nue with a 10 cm fiducial volume cut and a [100,700] MeV cut. The files were produced using MCC8 tools.
+
+## Configuring Inputs
 
 Before running though, you need to setup the input and output, all within `tagger.cfg`.
 
@@ -26,8 +41,6 @@ The LArCV file needs to contain:
 
   * TPC images
   * ChStatus product which provides the list of badchs (note: can use larlite version of product instead)
-
-## Configuration File
 
 An example configuration file can be found in `tagger.cfg`. We cover the parameters for setting up the input and output here. More details on the configuration file, which also controls the behavior of the algorithms and what is written out, can be found on the [Tagger Configuration File](https://github.com/LArbys/larlitecv/wiki/Configuring-the-Tagger) page.
 
@@ -55,7 +68,7 @@ An example configuration file can be found in `tagger.cfg`. We cover the paramet
 
     The lengths of these lists should match that of `IOmanager:ReadOnlyDataName` and `StorageManager:ReadOnlyProucers`.
 
-## Outputs
+## Configuring Outputs
 
 One has flags for controlling the output of the Tagger. This control is provided in order to trim the output to only those necessary in order to limit memory usage when running on the various clusters. For a description of these flags see the [configuration file wiki page](https://github.com/LArbys/larlitecv/wiki/Configuring-the-Tagger).
 
