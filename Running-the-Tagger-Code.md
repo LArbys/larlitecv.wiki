@@ -29,7 +29,7 @@ The LArCV file needs to contain:
 
 ## Configuration File
 
-An example configuration file can be found in `tagger.cfg`. We cover the parameters to input and output here. More details on the configuration file can be found on the [Tagger Configuration File]() page.
+An example configuration file can be found in `tagger.cfg`. We cover the parameters for setting up the input and output here. More details on the configuration file, which also controls the behavior of the algorithms and what is written out, can be found on the [Tagger Configuration File]() page.
 
 ### Parameters to setup before running
 
