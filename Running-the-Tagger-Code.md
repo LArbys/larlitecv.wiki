@@ -55,3 +55,39 @@ An example configuration file can be found in `tagger.cfg`. We cover the paramet
 
     The lengths of these lists should match that of `IOmanager:ReadOnlyDataName` and `StorageManager:ReadOnlyProucers`.
 
+## Outputs
+
+One has flags for controlling the output of the Tagger. This control is provided in order to trim the output to only those necessary in order to limit memory usage when running on the various clusters. For a description of these flags see the [configuration file wiki page](https://github.com/LArbys/larlitecv/wiki/Configuring-the-Tagger).
+
+    # Write Settings                                                                                                                                                                                          
+    InputWriteConfig: {
+      SaveInputTPC: false
+      SaveOpflash: false
+      SaveBadChImage: false
+      SaveGapChImage: false
+    }
+    ThruMuWriteConfig: {
+      WriteRealSpaceHitsImage: false
+      WriteBoundaryPixelsImage: false
+      WriteAllBoundaryPoints: false
+      WriteUnusedBoundaryPoints: false
+      WriteThruMuPixels: true
+      WriteThruMuTracks: false
+      WriteThruMuTaggedImage: false
+    }
+    StopMuWriteConfig: {
+      WriteStopMuTracks: false
+      WriteStopMuTaggedImage: false
+      WriteStopMuPixels: true
+    }
+    CROIWriteConfig: {
+      WriteUntaggedTracks: false
+      WriteUntaggedPixels: true
+      WriteSelectedTracks: false
+      WriteSelectedPixels: true
+      WriteCombinedTaggedImage: false
+      WriteTrackOpFlashes: false
+    }
+
+
+
