@@ -29,24 +29,29 @@ The LArCV file needs to contain:
 
 ## Configuration File
 
-An example configuration file can be found in `tagger.cfg`. We cover the parameters for setting up the input and output here. More details on the configuration file, which also controls the behavior of the algorithms and what is written out, can be found on the [Tagger Configuration File]() page.
+An example configuration file can be found in `tagger.cfg`. We cover the parameters for setting up the input and output here. More details on the configuration file, which also controls the behavior of the algorithms and what is written out, can be found on the [Tagger Configuration File](https://github.com/LArbys/larlitecv/wiki/Configuring-the-Tagger) page.
 
 ### Parameters to setup before running
 
-  * Set `IOManager:ReadOnlyDataName`. This is a list of trees that the LArCV IO manager will read it. If blank, all trees are loaded from disk for each event. But to save time, one can choose which trees should be loaded.  See below on how to pick which trees to load.  You'll want the `Image2D` tree that contains the TPC images. Leave this blank if unsure.
-  * Set`IOManager:ReadOnlyDataType`. This pairs with the above variable, tellingn the IO Manager what kind of data is stored in the tree. The data types are:
+  * Set `LArCVInputFilelist` and `LArLiteInputFilelist`. These are paths to the text files which contain paths to the LArCV and LArLite files, respectively, you wish to process
+  * Set`LArCVImageProducer`. This is the name of the tree that is holding the Image2D objects for the TPC data. (typically "tpc".)
+  * Set `OpflashProducers`, which is a list of the opflashes the tagger will use to look for anode/cathode crossing boundaries. (Typical example is `["simpleFlashBeam","simpleFlashCosmic"]`.)
+  * Set `ChStatusDataType` to either "LARCV", "LARLITE", or "NONE".  This determines if the larlite or larcv files are used to get the channel status data product and produce a bad channel image. If none is set, all channels are assumed as good. ("NONE" is not recommended.)
+  * [Optional] One can choose to configure the LArCV and LArLite IO managers to only specific data from the files. This can help save time and memory. One lists the input trees for the LArCV IO manager using `IOmanager:ReadonlyDataName`.  One lists the input trees for LArLite using `StorageManager:ReadOnlyProducers`.  
+  * [Optional] If one sets the above, you also have to tell the IO managers what kind of data each of the trees hold. Set `IOManager:ReadOnlyDataType` for LArCV data; `StorageManager:ReadOnlyDataTypes`for LArLite data.  For LArCV, the IO Manager one specifies the types by through code numbers:
 
         0: `Image2D`
         1: `ROI`
         2: `ChStatus`
         3: `Pixel2DCluster`
 
-    The length of this list should match that of `IOmanager:ReadOnlyDataName`.
+    For LArLite these are specified by names:
 
-  * Set `StorageManager:ReadOnlyProducers`. This does the same thing as `IOManager:ReadOnlyDataName` except for larlite data trees.
-  * Set `StorageManager:ReadOnlyDataTypes`. This does the same thing as `IOManager:ReadOnlyDataType` except for larlite data trees. One specifies the data type by a string containing the class name. For example to load a `larlite::opflash` data tree, provide "opflash". The length of this list should match that of `StorageManager:ReadOnlyProduers`.
-  * Set `InputLArCVImages` to the name of the TPC `Image2D` branch
-  * Set the list of opflash tree names in `BMTFlashTagger:OpflashProducers` (e.g. `["simpleFlashBeam","simpleFlashCosmic"]`)
-  * The output larcv file name is set in `IOManager:OutFileName`
-  * The output larlite file name is set in `StorageManager:OutFileName`
-  * The source of the ChStatus data. Set `ChStatusDataType`. Choose either "LARCV" or "LARLITE".
+        "opflash": for opflashes
+        "trigger": for trigger 
+        "chstatus": for channel status
+
+    The lengths of these lists should match that of `IOmanager:ReadOnlyDataName` and `StorageManager:ReadOnlyProucers`.
+
+  * The output larcv file name is set in `IOManagerOut:OutFileName`
+  * The output larlite file name is set in `StorageManagerOut:OutFileName`
