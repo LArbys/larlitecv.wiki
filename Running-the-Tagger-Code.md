@@ -4,7 +4,7 @@ The tagger executable is in `app/TaggerCROI/bin`.
 
 Running it is simply:
 
-    cd $LARCV_BASEDIR/app/TaggerCROI/bin
+    cd $LARLITECV_BASEDIR/app/TaggerCROI/bin
     ./run_tagger tagger.cfg
 
 
