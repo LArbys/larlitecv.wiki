@@ -80,6 +80,34 @@ Control which MC-only information gets copied over, only if `SaveMC` above is tr
 
 The tagger code setups separate `DataCoordinator`s for the input and output.
 
+## `IOManager` block 
+
+Configures the larcv IOManager.
+
+| Parameter | Type | Default | Description |
+|-----------|------|---------|-------------|
+| Verbosity | int | 2 | 2=quiet; 1=more info; 0=verbose |
+| IOMode | int | 0 | 0=read-only; 1=write-only; 2=read/write |
+| InputFiles | vector\<string\> | [] | Empty. We use the filelists |
+| InputDirs | vector\<string\> | [] | Empty. We use the filelists |
+| ReadOnlyDataTypes | vector\<string\> | ["tpc","tpc"] | producer names for input |
+| ReadOnlyDataName | vector\<int\> | [0,3] | data types for above 0=image2d, 3=chstatus |
+| StoreOnlyType | vector\<int\> | [] | not used |
+| StoreOnlyName | vector\<string\> | [] | not used |
+
+## `StorageManager` block 
+
+Configures the larlite StorageManager.
+
+| Parameter | Type | Default | Description |
+|-----------|------|---------|-------------|
+| Verbosity | int | 2 | 2=quiet; 1=more info; 0=verbose |
+| IOMode | int | 0 | 0=read-only; 1=write-only; 2=read/write |
+| ReadOnlyProducers | vector\<string\> | ["simpleFlashBeam","sampleFlashCosmics"] | producer names for input |
+| ReadOnlyDataTypes | vector\<string\> | ["opflash","opflash"] | data types for above |
+| WriteOnlyDataTypes | vector\<string\> | [] | not used |
+| WriteOnlyProducers | vector\<string\> | [] | not used |
+
 # THRUMU PARAMETERS
 
 ## `BMTSideTagger` block
