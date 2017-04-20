@@ -1,3 +1,30 @@
+# GENERAL TAGGER ALGO PARAMETERS
+
+| Parameter | Type | Default | Description |
+|-----------|------|---------|-------------|
+| LArCVInputFilelist | string | None | path to text file with lists of larcv file paths for input |
+| LArLiteInputFilelist | string | None | path to text file with lists of larlite file paths for input |
+| LArCVImageProducer | string | "tpc" | name of tree in input larcv files that contain `Image2D` objects with TPC information |
+| DeJebWires | bool | false | Low energy wires are scaled by the `JebWireFactor` below |
+| JebWiresFactor | float | 5.0 | amount we scale low energy wires |
+| EmptyChannelThreshold | vector\<float>\ | [10,10,10] | We supplement the bad channel list with a list of channels that have no signal on them. This helps us jump over gaps missed by the bad channel database. Hopefuly this because irrelevant over time |
+| OpflashProducers | vector\<string\> | ["simpleFlashBeam", "simpleFlashCosmics" ] | list of tree names in the larlite input files that contain opflashes. Will be used to look for cathode and anode crossing tracks. |
+| ChStatusDataType | string | "LARCV" | Options are "LARCV", "LARLITE" or "NONE".  Determines which set of files we use to get the ChStatus data base information. Or if "NONE" we won't use it. |
+| RunThruMu | bool | true | Run the ThruMu algos |
+| RunThruMuTracker | bool | true | Run the tracking part of the ThruMu algos |
+| RunStopMu | bool | true | Run the StopMu algos |
+| RunCROI | bool | true | Run the CROI selection algorithms |
+| SaveThruMuSpace | bool | false | After the thrumu algos are finished. We jettison all but the vital information we need to run the next stage. This helps to keep memory usage of the tagger down when running on the grid. |
+| SaveStopMuSpace | bool | false | like the above, but for the StopMu algos |
+| SaveCROISpace | bool | false | like the above, but for the CROI algos |
+| SaveMC | bool | true | copy over the MC information into the output larlite file |
+| SkipEmptyEvents | bool | true | if we encounter an event with no images, if true, we throw an error and stop. Otherwise, skip the events, and keep processing |
+| ApplyUnipolarHack | bool | true | We hack the waveform artifacts that occur when the unipolar V plane response is used to deconvolve the unipolar pulse that occurs in the shorted-regions of the wire planes |
+
+### Configuring the I/O
+
+# THRUMU PARAMETERS
+
 ## `BMTSideTagger` block
 
 This PSet configures the class `ThruMu/BoundaryMuonTaggerAlgo`, which is responsible for finding the muon crossing points for the top, bottom, upstream, and downstream sides of the TPC.
@@ -89,4 +116,7 @@ These parameters are also included in a `ThruMuPassConfigX` block. It configures
 | NeighborhoodSquareSize | int | 5 | When we project down into the planes, this is the square size we use to look for nearby pixels with charge |
 | NeighborhoodPostTick | int | 5 | We look further in later ticks by this amount for charge. Meant to help with space charge effects, which can make charge look as if it was created closer to the anode |
 
+# STOPMU PARAMETERS
+
+# UNTAGGED CLUSTER AND CROI SELECTION PARAMETERS
 
