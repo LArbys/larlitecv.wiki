@@ -21,7 +21,64 @@
 | SkipEmptyEvents | bool | true | if we encounter an event with no images, if true, we throw an error and stop. Otherwise, skip the events, and keep processing |
 | ApplyUnipolarHack | bool | true | We hack the waveform artifacts that occur when the unipolar V plane response is used to deconvolve the unipolar pulse that occurs in the shorted-regions of the wire planes |
 
-### Configuring the I/O
+# Configuring the Output
+
+## `InputWriteConfig` block
+
+This block controls which input trees are copied over into the output files.
+ 
+| Parameter | Type | Default | Description |
+|-----------|------|---------|-------------|
+| SaveInputTPC | bool | true | Copy TPC image |
+| SaveOpflash | bool | true | Copy opflashes |
+| SaveBadChImage | bool | false | save badch image made from chstatus data |
+| SaveGapChImage | bool | false | GapCh image combines badch information and also marks columns that are completely empty. If this parameter is true, this image is saved. |
+
+## `ThruMuWriteConfig` block
+
+| Parameter | Type | Default | Description |
+|-----------|------|---------|-------------|
+| WriteRealSpaceHitsImage | bool | false | The image in (Y,Z) position that shows where boundary wire combinations  are found to have charge. Mostly used for diagnostics. |
+| WriteBoundaryPixelImage | bool | false | Image shows in (tick,wire) space the pixels that are marked as being a boundary wire combination. Mostly used for diagnostics |
+| WriteAllBoundaryPoints | bool | true | Save all the boundary crossing points found (into a Pixel2DArray) |
+| WriteUnusedBoundaryPoints | bool | true | Save the boundary crossing points not connected by a through-going muon track. This is an input into the StopMu algorithm |
+| WriteThruMuPixels | bool | true | Pixel2DClusters for each through-going muon track found |
+| WriteThruMuTracks | bool | true | larlite track objects for each through-going muon track found. Input to later CROI selection stage. |
+| WriteThruMuTaggedImage | bool | false | TPC image where through-going muon track pixels are tagged (>0) |
+
+## `StopMuWriteConfig` block
+
+| Parameter | Type | Default | Description |
+|-----------|------|---------|-------------|
+| WriteStopMuTracks | bool | true | larlite track objects for each stopping-muon track found. Input to later CROI selection stage |
+| WriteStopMuTaggedImage | bool | false | TPC image where stopping-going muon track pixels are tagged (>0) |
+| WriteStopMuPixels | bool | true | Write Pixel2DClusters for each stopping-going muon track found |
+
+## `CROIWriteConfig` block
+
+| Parameter | Type | Default | Description |
+|-----------|------|---------|-------------|
+| WriteUntaggedTracks | bool | true | Write larlite track objects for each contained track found. Input to later to CROI selection stage |
+| WriteUntaggedPixels | bool | true | Write Pixel2DClusters for each contained track found |
+| WriteSelectedTracks | bool | true | Write larlite track objects that have passed the CROI selection |
+| WriteSelectedPixels | bool | true | Write Pixel2DClusters for tracks that have passed the CROI selection |
+| WriteCombinedTaggedImage | bool | true | Image where the pixels are labeled as either through-going, stopping, contained, and selected |
+| WriteTrackOpFlashes | bool | true | Write the opflash hypotheses created for every track object |
+
+## `MCWriteConfig` block
+
+Control which MC-only information gets copied over, only if `SaveMC` above is true.
+
+| Parameter | Type | Default | Description |
+|-----------|------|---------|-------------|
+| WriteSegment | bool | true | Write segmentation image if its there |
+| WriteTrackShower | bool | true | Write the `larlite::mctrack` and `larlite::mcshower` trees to the output |
+| MCTrackShowerProducer | string | "mcreco" | producer for mctrack and mcshower trees |
+| SegmentProducer | string | "segment" | name of producer for segmentation image tree |
+
+# Configuring the Input
+
+The tagger code setups separate `DataCoordinator`s for the input and output.
 
 # THRUMU PARAMETERS
 
