@@ -7,7 +7,7 @@
 | LArCVImageProducer | string | "tpc" | name of tree in input larcv files that contain `Image2D` objects with TPC information |
 | DeJebWires | bool | false | Low energy wires are scaled by the `JebWireFactor` below |
 | JebWiresFactor | float | 5.0 | amount we scale low energy wires |
-| EmptyChannelThreshold | vector\<float>\ | [10,10,10] | We supplement the bad channel list with a list of channels that have no signal on them. This helps us jump over gaps missed by the bad channel database. Hopefuly this because irrelevant over time |
+| EmptyChannelThreshold | vector\<float\> | [10,10,10] | We supplement the bad channel list with a list of channels that have no signal on them. This helps us jump over gaps missed by the bad channel database. Hopefuly this because irrelevant over time |
 | OpflashProducers | vector\<string\> | ["simpleFlashBeam", "simpleFlashCosmics" ] | list of tree names in the larlite input files that contain opflashes. Will be used to look for cathode and anode crossing tracks. |
 | ChStatusDataType | string | "LARCV" | Options are "LARCV", "LARLITE" or "NONE".  Determines which set of files we use to get the ChStatus data base information. Or if "NONE" we won't use it. |
 | RunThruMu | bool | true | Run the ThruMu algos |
@@ -136,7 +136,7 @@ These parameters configuration the `FlashTaggerAlgo` located in `app/ThruMu`.
 | ChargeThreshold | vector\<float\> | [10.0,10.0,10.0] | Pixel intensity thresholds for each plane |
 | ClusteringMinPoints | vector\<int\> | [3,3,3] | Minimum number of pixels required to make a charge cluster |
 | ClusteringRadius | vector\<float\> | [5,5,5] | Maximum distance between nearest pixels with charge to form a cluster |
-|EndpointTimeNeighborhood | vector<\float\> | [10,10,10] | Ticks to search around a charge cluster to determine if it is a track end. |
+|EndpointTimeNeighborhood | vector\<float\> | [10,10,10] | Ticks to search around a charge cluster to determine if it is a track end. |
 |TriggerTick | float | 3200.0 | TPC tick where event trigger occurs |
 |MicrosecondsPerTick | float | 0.5 microseconds per tick. This is the TPC clock |
 |DriftDistance | float | 258.0 | Distance between anode and cathode in cm |
