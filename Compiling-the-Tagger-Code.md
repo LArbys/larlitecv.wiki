@@ -6,9 +6,9 @@ Analysis processor framework for working with LArLite and LArCV data
 
 ### Muon Tagger Branch
 
-The branch, 'tmw_muon_tagger_cleanup' current contains the working copy of the muon-tagger/contained ROI code. Check that branch out
+The branch, 'tmw_muon_tagger' current contains the working copy of the muon-tagger/contained ROI code. Check that branch out
 
-     git checkout -b tmw_muon_tagger_cleanup tmw_muon_tagger_cleanup
+     git checkout -b tmw_muon_tagger tmw_muon_tagger
 
 ## Installation
 
