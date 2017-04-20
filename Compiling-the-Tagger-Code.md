@@ -124,4 +124,8 @@ This will make a new folder, `app/test`, which provides
 You should be able to run `make` in this folder
 
 
+## Bugs
 
+### EmptyChannelAlgo.cxx cannot find header to larlite::event_chstatus
+
+Hack: In EmptyChannelAlgo.h use the full path to DataFormat/chstatus.h
