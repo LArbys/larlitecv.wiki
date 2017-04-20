@@ -16,7 +16,7 @@ Note that there is another program to re-run the tagger after the track-finding 
 ### ThruMu
 
 * The first stage of ThruMu involves finding candidate regions of the detector where the particles crossed one of the side of the TPC boundaries. Code to find boundary crossings on the downstream, upstream, top, and bottom sides are in `BMTBoundaryMuonAlgo.h/.cxx`. The code to find where a particle crossed the anode and cathode are in `FlashMuonTaggerAlgo.h/.cxx`.
-* Next the ThruMu stage is connected the boundary points together to get through-going muons.  This is currently in a member function of `BMTBoundaryMuonAlgo::makeTrackCluster3D`.  (But this will change soon and this wiki will be updated accordingly at that point)
+* Next the ThruMu stage is connected the boundary points together to get through-going muons.  This is performed by `ThruMuTracker.h/.cxx`.  (But this will change soon and this wiki will be updated accordingly at that point)
 * What is saved after the ThruMu stages is the left over boundary crossing points and the thrumu tracks found.   You can see what the input and output of the ThruMu portions by looking at `TaggerCROI::runThru` in `app/TaggerCROI/TaggerCROIAlgo.cxx`.
 
 ### StopMu
