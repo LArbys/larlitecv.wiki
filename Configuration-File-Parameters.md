@@ -13,3 +13,23 @@ This PSet configures the class `ThruMu/BoundaryMuonTaggerAlgo`, which is respons
 | SaveMatchImages | bool | false | Save to an Image2D, (Y,Z) and (tick,wire) images that mark where boundary crossing combinations were found. Used for diagnostics/debugging. |
 | TypeModifier | vector\<float\> | [1.0,1.0,0.5,0.5] | Changes the neighborhood size for each of the 4 boundary types: top, bottom, upstream, downstream. Provides more control for boundary search. |
 
+## `BMTFlashTagger` Block
+
+These parameters configuration the `FlashTaggerAlgo` located in `app/ThruMu`.
+
+| Parameter | Type | Default | Description |
+|-----------|------|---------|-------------|
+| Verbosity | int | 0 | How much junk to spit out. 0 is most quiet |
+| EndPointClusteringAlgo | string | "segment" | Options: "segment" to use method of finding track ends that looks for 3D-consistent line segments in-time with the flashes. "cluster" which finds charge clusters instead. |
+| ChargeThreshold | vector\<float\> | [10.0,10.0,10.0] | Pixel intensity thresholds for each plane |
+| ClusteringMinPoints | vector\<int\> | [3,3,3] | Minimum number of pixels required to make a charge cluster |
+| ClusteringRadius | vector\<float\> | [5,5,5] | Maximum distance between nearest pixels with charge to form a cluster |
+|EndpointTimeNeighborhood | vector<\float\> | [10,10,10] | Ticks to search around a charge cluster to determine if it is a track end. |
+|TriggerTick | float | 3200.0 | TPC tick where event trigger occurs |
+|MicrosecondsPerTick | float | 0.5 microseconds per tick. This is the TPC clock |
+|DriftDistance | float | 258.0 | Distance between anode and cathode in cm |
+|DriftVelocity | float | 0.111436 | cm per microsecond |
+|CathodeDriftTickCorrection | float | -75.0 | tick offset off the full drift time to get a good cathode end match. basically a fudge factor |
+|FlashZRangeExtension | float | 0.0 | What fraction of the flash width should be added to the ends in order to help match the flashes. Another fudge factor |
+| MaxTriArea | float | 10.0 | when making plane-matching charge clusters, this is the largest intersection triangle allowed to define the 3-plane combinations as 3D consistent |
+
