@@ -47,3 +47,46 @@ As a result, this parameter block will contain sub-blocks that configure the pas
 | PixelThresholds | vector\<int\> | [10,10,10] | Pixel intensity value threshold for deciding on what pixels to care about. |
 
 ### `ThruMuPassConfig<X>` subblocks
+
+These are sub-blocks configuring each pass. The `<X>` should be replaced by the pass number, which is zero-indexed. For example, the first pass sub-block should be named `ThruMuPassConfig0`.
+
+| Parameter | Type | Default | Description |
+|-----------|------|---------|-------------|
+| Verbosity | int | 0 | How much junk to spit out. 0 is most quiet |
+| RunLinearTagger | bool | true | Run `Linear3DChargeTagger` first |
+| Linear3DMinTrackSize | int | 15 | minimum number of steps (defined later) that the linear track must be to be accepted | 
+| Linear3DMinGoodFraction | float | 0.8 | minimum number of good points. |
+| Linear3DMinMajorityChargeFraction | float | 0.8 | minimum fraction of steps that, when projected down into the plane, the steps are near charge for 2 out of 3 planes |
+| RunAStarTagger | bool | true | Run the `AStar3DAlgo` subject to requirements as specified below |
+| AStar3DMinGoodFraction | float | 0.2 | minimum good fraction score from the linear fitter to run the AStar algo | AStar3DMinMajorityChargeFraction | float | 0.2 | minimum Majority Charge Fraction score from the linear fitter in order to run AStar |
+
+### `AStarConfig` sub-sub-block
+
+These parameters are needed inside the pass config block in order to config the `AStar3DAlgo` instance to be run.
+
+| Parameter | Type | Default | Description |
+|-----------|------|---------|-------------|
+| Verbosity | int | 0 | How much junk to spit out. 0 is most quiet |
+| PixelThresholds | vector\<float\> | [50,50,50] | Threshold for pixels to be considered good. The algorithm will try to follow a path of such pixels from the start to the end point. Note it is higher, because the image is downsampled when AStar is running |
+| NeighborhoodSize | vector\<int\> | [5,5,5] | The size of the 3D grid neighborhood around each point that the algorithm inspects in order to decide what its next step should be. Making this larger allows the algorithm to move through the grid faster. The downside is that it can skip to nearby tracks or begin to cut corners |
+| StartPadding | int | 3 | Grid points around the start point that are automatically considered valid. Used to help algorithm get going |
+| EndPadding | int | 3 | Grid points around the end point that are automatically considered valid. Used to help the algorithm connect to the end |
+| LatticePadding | int | 10 | Extra grid points around the 3D lattice defined by making an axis-aligned bounding box around the start and end points. |
+| AcceptBadChannelNodes | bool | true | if true, the algorithm is allowed to choose nodes where 1 plane projects into a bad channel region |
+| MinNumPlanesWithHitPixel | int | 3 | Number of planes that are required to have a good pixel when a 3D point is projected into them |
+| RestrictPath | bool | true | the grid points the algorithm is allowed to choose must be within some radius of the straight line path. Used to limit how much of the 3D grid, the algorithm is allowed to explore.  Helps to speed things up sometimes. |
+| PathRestrictionRadius | float | 30.0 | cm. If the above is true, then this is the radius value. |
+
+### `Linear3DConfig` sub-sub-block
+
+These parameters are also included in a `ThruMuPassConfigX` block. It configures the `Linear3DChargeTagger` class.
+
+| Parameter | Type | Default | Description |
+|-----------|------|---------|-------------|
+| PixelThreshold | float | 10.0 | pixel intensity threshold |
+| TriggerTPCTick | float | 3200.0 | tpc tick where event trigger occurs |
+| StepSize | float | 0.3 | step size in cm when following a 3D path between the start and end points |
+| NeighborhoodSquareSize | int | 5 | When we project down into the planes, this is the square size we use to look for nearby pixels with charge |
+| NeighborhoodPostTick | int | 5 | We look further in later ticks by this amount for charge. Meant to help with space charge effects, which can make charge look as if it was created closer to the anode |
+
+
