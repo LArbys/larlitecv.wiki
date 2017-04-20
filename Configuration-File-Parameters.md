@@ -203,5 +203,21 @@ These parameters are also included in a `ThruMuPassConfigX` block. It configures
 
 # STOPMU PARAMETERS
 
+The stop-mu algo is under construction. Skipping these blocks for now.
+
 # UNTAGGED CLUSTER AND CROI SELECTION PARAMETERS
 
+## `ContainedGroupAlgo` block
+
+Configures the `ClusterGroupAlgo` class.
+
+| Parameter | Type | Default | Description |
+|-----------|------|---------|-------------|
+
+
+## `TaggerFlashMatchAlgo` block
+
+Configures the `TaggerFlashMatchAlgo` class.
+
+| Parameter | Type | Default | Description |
+|-----------|------|---------|-------------|
